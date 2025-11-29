@@ -1,0 +1,198 @@
+$faint-white: rgba(255, 255, 255, .38);
+
+$visible-width: 4%;
+$empty-width: 100 - $visible-width;
+$form-width:  70%;
+$bg-color: rgba(227,227,227, 0.8);
+
+#dimmed-bg{
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    background-color: rgba(20, 20, 20, .66);
+    top: 0;
+    left: 0;
+    transition: all .6s;
+    transform: translateX(-120vw);
+    visibility: hidden;
+}
+
+#full-site{
+    visibility: hidden;
+    overflow: hidden;
+    max-height: 100vh;
+    width: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+#above-fold{
+    position: relative;
+    z-index: 12;
+    color: white;
+    padding-left: 92px;
+    padding-top: 62px;
+    box-sizing: border-box;
+    width: $empty-width;
+    height: 100vh;
+    display: inline-block;
+    opacity: 0;
+    transition: all 1s .5s;
+
+    nav{
+        display: inline-block;
+        border-bottom: 1px solid $faint-white;
+        padding-bottom: px-to-rem(18);
+        padding-right: px-to-rem(72);
+
+        li{
+            display: inline-block;
+            padding: 0px px-to-rem(30);
+        }
+
+        li:first-child{ padding-left: 0px;}
+
+        a{
+            transition: opacity .1s;
+            color: $faint-white;
+
+            &:hover{
+                opacity: .8;
+                color: white;
+            }
+        }
+    }
+
+    article{
+        margin-top: px-to-rem(204);
+
+        h1{
+            font-size: px-to-rem(36);
+        }
+
+        p{
+            margin: px-to-rem(48) 0;
+            width: px-to-rem(640);
+            line-height: 200%;
+        }
+
+        button{
+            background-color: #404040;
+            color: #e8fff7;
+            padding: .8em 1.4em;
+            padding-right: 16em;
+            transition: opacity .2s;
+
+            &:hover{
+                opacity: .6;
+            }
+        }
+    }
+}
+
+#register-side-bar{
+    $side-bar-trans-time: .6s;
+    $side-bar-trans-delay: 1s;
+
+    width: $empty-width + $visible-width + $form-width;
+    display: flex;
+    position: absolute;
+    transition: all $side-bar-trans-time $side-bar-trans-delay;
+    transform: translateX(200px);
+    // margin-left: 100px;
+    // background-color: rgba(20, 20, 20, .66);
+
+    #empty-section{
+        width: $empty-width;
+        height: 100vh;
+    }
+
+    #visible-section{
+        width: $visible-width;
+        height: 100vh;
+        // background-color: $bg-color;
+        background-color: rgba(20, 20, 20, 0.68);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        color: #b3b3b3;
+        font-size: px-to-rem(12);
+        transition: opacity 1.4s;
+        padding-left: 55px;
+        padding-right: 50px;
+
+        span{
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            margin: 8vh 0;
+            transition: opacity .6s;
+            font-size: px-to-rem(12);
+            // padding-right: 50px;
+
+            i{
+                font-size: px-to-rem(20);
+                margin-bottom: px-to-rem(14);
+            }
+        }
+
+        h4{
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: opacity .6s;
+            // padding-right: 50px;
+        }
+    }
+
+    #form-section{
+        background-color: $bg-color;
+        height: 100vh;
+        box-sizing: border-box;
+        width: $form-width;
+        color: #b3b3b3;
+        padding-top: 30vh;
+        padding-left: 30px;
+        background-color: rgba(20, 20, 20, .68);
+
+        h2{
+            font-size: px-to-rem(30);
+            margin-bottom: px-to-rem(52);
+        }
+
+        input:not([type="submit"]){
+            display: block;
+            background-color: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin: px-to-rem(50) 0;
+            padding: 6px 18px;
+        }
+
+        input[type="submit"]{
+            background-color: white;
+            color: #292929;
+            padding: .4em 5.4em;
+            margin-left: 8px;
+            margin-bottom: px-to-rem(66);
+            transition: all .3s;
+
+            &:hover{
+                opacity: scale(1.1);
+            }
+        }
+
+        ::placeholder{
+            color: inherit;
+        }
+
+        a{
+            color: #F1245F;
+
+            &:hover{
+                opacity: .7;
+            }
+        }
+    }
+}
